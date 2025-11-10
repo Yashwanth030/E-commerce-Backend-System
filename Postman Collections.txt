@@ -1,0 +1,196 @@
+Postman Collection - E-Commerce Backend API
+
+Setup Instructions
+1. Create New Collection
+
+Open Postman
+Click "New" → "Collection"
+Name it: "E-Commerce Backend API"
+
+2. Set Collection Variables
+Click on your collection → Variables tab:
+VariableInitial ValueCurrent ValuebaseUrl 
+http://localhost:8082/apihttp://localhost:8082/apitoken(leave empty)userId(leave empty)productId(leave empty)
+
+Authentication Endpoints
+1. Register User (CUSTOMER)
+Method: POST
+URL: {{baseUrl}}/users/register
+Headers: 
+Content-Type: application/json
+Body (raw JSON):
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "phone": "1234567890"
+}
+
+2. Register Admin User
+Method: POST
+URL: {{baseUrl}}/users/register
+Body:
+{
+  "name": "Admin User",
+  "email": "admin@example.com",
+  "password": "admin123",
+  "phone": "9876543210"
+}
+
+After Registration: Update role to ADMIN in database
+sqlUPDATE users SET role = 'ADMIN' WHERE email = 'admin@example.com';
+
+3. Login
+Method: POST
+URL: {{baseUrl}}/users/login
+Body:
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+Product Endpoints
+4. Create Product (ADMIN ONLY)
+Method: POST
+URL: {{baseUrl}}/products
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "name": "Gaming Laptop",
+  "description": "High-performance gaming laptop with RTX 4060",
+  "price": 1299.99,
+  "stock": 25,
+  "category": "Electronics",
+  "imageUrl": "https://example.com/laptop.jpg",
+  "rating": 4.5
+}
+
+5. Get All Products (PUBLIC)
+Method: GET
+URL: {{baseUrl}}/products?page=0&size=10&sort=name,asc
+
+6. Get Product by ID (PUBLIC)
+Method: GET
+URL: {{baseUrl}}/products/{{productId}}
+
+7. Update Product (ADMIN ONLY)
+Method: PUT
+URL: {{baseUrl}}/products/{{productId}}
+Headers:
+  Authorization: Bearer {{token}}
+Body:
+{
+  "name": "Gaming Laptop Pro",
+  "description": "Updated description",
+  "price": 1399.99,
+  "stock": 20,
+  "category": "Electronics",
+  "imageUrl": "https://example.com/laptop-new.jpg",
+  "rating": 4.7
+}
+
+8. Delete Product (ADMIN ONLY)
+Method: DELETE
+URL: {{baseUrl}}/products/{{productId}}
+Headers:
+Authorization: Bearer {{token}}
+
+Cart Endpoints
+9. Add Product to Cart
+Method: POST
+URL: {{baseUrl}}/cart/add/{{userId}}/{{productId}}?quantity=2
+Headers:
+Authorization: Bearer {{token}}
+
+10. Update Cart Item Quantity
+Method: PUT
+URL: {{baseUrl}}/cart/update/{{userId}}/{{productId}}?quantity=3
+Headers:
+Authorization: Bearer {{token}}
+
+11. Remove Item from Cart
+Method: DELETE
+URL: {{baseUrl}}/cart/remove/{{userId}}/{{productId}}
+Headers:
+Authorization: Bearer {{token}}
+
+12. Get Cart
+Method: GET
+URL: {{baseUrl}}/cart/{{userId}}
+Headers:
+Authorization: Bearer {{token}}
+
+Order Endpoints
+13. Checkout (Create Order)
+Method: POST
+URL: {{baseUrl}}/orders/checkout/{{userId}}
+Headers:
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Body:
+{
+  "paymentMode": "CREDIT_CARD",
+  "shippingAddress": "123 Main St, Mysuru, Karnataka 570001"
+}
+
+14. Get User Orders
+Method: GET
+URL: {{baseUrl}}/orders/{{userId}}
+Headers:
+Authorization: Bearer {{token}}
+
+15. Get Order Details
+Method: GET
+URL: {{baseUrl}}/orders/details/{{orderId}}
+Headers:
+Authorization: Bearer {{token}}
+
+16. Update Order Status (ADMIN ONLY)
+Method: PUT
+URL: {{baseUrl}}/orders/{{orderId}}/status?status=SHIPPED
+Headers:
+Authorization: Bearer {{token}}
+Valid Status Values:
+PLACED
+CONFIRMED
+SHIPPED
+DELIVERED
+CANCELLED
+
+User Profile Endpoints
+17. Get User Profile
+Method: GET
+URL: {{baseUrl}}/users/{{userId}}
+Headers:
+Authorization: Bearer {{token}}
+
+18. Update User Profile
+Method: PUT
+URL: {{baseUrl}}/users/{{userId}}
+Headers:
+Authorization: Bearer {{token}}
+Body:
+{
+  "name": "John Doe Updated",
+  "email": "john.updated@example.com",
+  "phone": "9876543210"
+}
+
+19. Change Password
+Method: PUT
+URL: {{baseUrl}}/users/{{userId}}/password
+Headers:
+  Authorization: Bearer {{token}}
+Body:
+{
+  "currentPassword": "password123",
+  "newPassword": "newpassword456"
+}
+
+20. Delete User (ADMIN ONLY)
+Method: DELETE
+URL: {{baseUrl}}/users/{{userId}}
+Headers:
+Authorization: Bearer {{token}}
