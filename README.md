@@ -35,13 +35,21 @@ Entity Layer – Represents database entities
 Security Layer – Handles authentication and authorization through JWT
 
 com.incture.ecommerce.controller
+
 com.incture.ecommerce.service
+
 com.incture.ecommerce.repository
+
 com.incture.ecommerce.entity
+
 com.incture.ecommerce.dto
+
 com.incture.ecommerce.exception
+
 com.incture.ecommerce.config
+
 com.incture.ecommerce.enums
+
 com.incture.ecommerce.security
 
 Setup Instructions
@@ -57,16 +65,22 @@ Maven
 Create a database:
 CREATE DATABASE ecommerceDB;
 
-
 src/main/resources/application.properties:
+
 server.port=8082
+
 spring.datasource.url=jdbc:mysql://localhost:3306/ecommerceDB
+
 spring.datasource.username=root
+
 spring.datasource.password=Yashu@003
+
 spring.jpa.hibernate.ddl-auto=update
+
 spring.jpa.show-sql=true
 
 jwt.secret=YOUR_SECRET_KEY
+
 jwt.expiration=86400000
 
 3. Run as Spring Boot App
